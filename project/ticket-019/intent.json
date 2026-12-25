@@ -1,0 +1,78 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-019",
+  "summary": "Offer-delivery Twin profile with current Twin Lifecycle pins",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-019/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "profiles/generic-twin.json",
+    "profiles/offer-delivery-twin.json",
+    "tests/test_offer_delivery_profile.py",
+    "tests/test_twin_standard.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "81790df55bbcb323a927a506e45b9ab95baec3cd",
+    "targetBranch": "main",
+    "outcome": "A Twin can follow the pinned offer-delivery blueprint.",
+    "nonGoals": [
+      "Implement stages or gates in this repository.",
+      "Change the validator or the runtime."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 25,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Bind the blueprint through a profile, as Twin Lifecycle describes, and keep the profile equal to the generic one except for identity and blueprint.",
+      "components": [
+        {
+          "name": "profiles",
+          "paths": [
+            "profiles/generic-twin.json",
+            "profiles/offer-delivery-twin.json",
+            "tests/test_offer_delivery_profile.py",
+            "tests/test_twin_standard.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "TWIN_LIFECYCLE_REPO=<clone> python3 -m unittest discover -s tests -p test_offer_delivery_profile.py"
+        ],
+        "evidence": "tests/test_offer_delivery_profile.py"
+      }
+    ]
+  }
+}
