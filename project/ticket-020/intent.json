@@ -1,0 +1,74 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-020",
+  "summary": "Close landed adoption tickets ticket-014 and ticket-015 blocking governance/enforce",
+  "workstream": "governance",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P0",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-020/**",
+    "project/ticket-014/README.md",
+    "project/ticket-015/README.md",
+    "scripts/check_adoption_tickets.py",
+    "TODO.md",
+    "project/TICKETS.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "81790df55bbcb323a927a506e45b9ab95baec3cd",
+    "targetBranch": "main",
+    "outcome": "Unblock governance / enforce for PRs #23 and #24 by closing already-landed adoption tickets ticket-014 and ticket-015 and adding a read-only check script.",
+    "nonGoals": [
+      "Do not modify foreign untracked project/ticket-017/ or PR #23/#24 implementation files."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Mark landed tickets DONE/CLOSED preserving history and add scripts/check_adoption_tickets.py under governance workstream.",
+      "components": [
+        {
+          "name": "governance-scripts",
+          "paths": [
+            "scripts/check_adoption_tickets.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 scripts/check_adoption_tickets.py",
+          "./project/governance-check.sh --actor ci"
+        ],
+        "evidence": "project/ticket-020/README.md"
+      }
+    ]
+  }
+}
