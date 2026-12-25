@@ -255,8 +255,8 @@ class TwinStandardTests(unittest.TestCase):
                 "sha256:d1d72f779fa137d3997149dc84a8c6bc5dd4a10f335f1149a4fca301694aafa6",
             ),
             "twin-lifecycle-standard": (
-                "6ca123f32c8a448a28b99cd68ca2e5b2ae4f83fa",
-                "sha256:1da3f85aae2895d31eed491e4189026cb725fa0395a7601e0e7b615a20e10cfe",
+                "fd80810189f965f10aca6ce45937b639c76b1044",
+                "sha256:d68f66c596166805f19350d34bf090f033fb3cf1f9938f0422e5d951792bb708",
             ),
         }
         self.assertEqual(
@@ -314,7 +314,7 @@ class TwinStandardTests(unittest.TestCase):
     def test_lifecycle_trait_must_pin_one_immutable_blueprint_revision(self):
         reference = self._document()["lifecycle"]["blueprintRef"]
         self.assertTrue(reference["immutable"])
-        self.assertEqual("lifecycle://wellmanifest.dev/twin-reference/v1", reference["definitionUri"])
+        self.assertEqual("lifecycle://wellmanifest.com/twin-reference/v1", reference["definitionUri"])
         for description, mutation in (
             ("absent", lambda value: value["lifecycle"].pop("blueprintRef")),
             ("not an object", lambda value: value["lifecycle"].__setitem__("blueprintRef", "twin-reference")),
