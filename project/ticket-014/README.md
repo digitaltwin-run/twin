@@ -1,7 +1,7 @@
 # ticket-014: Local CI publication policy and PR #20 repair
 
-- **Status**: IN_PROGRESS
-- **Workflow state**: EDIT
+- **Status**: DONE
+- **Workflow state**: CLOSED
 
 SESSION_EXECUTION_AUTHORIZATION: user requests implementation and publication of Wellmanifest standards across Semcod and Subactor.
 

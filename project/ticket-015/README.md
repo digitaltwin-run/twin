@@ -2,8 +2,8 @@
 
 - **ID**: ticket-015
 - **Owner**: antigravity
-- **Status**: IN_PROGRESS
-- **Workflow state**: EDIT
+- **Status**: DONE
+- **Workflow state**: CLOSED
 - **Created**: 2026-09-19
 
 ## Goal and scope
