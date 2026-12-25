@@ -1,0 +1,77 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-018",
+  "summary": "Public projection of private twin events",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P0",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-018/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "spec/TWIN_STANDARD.md",
+    "src/twin_projection.py",
+    "tests/test_twin_projection.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "81790df55bbcb323a927a506e45b9ab95baec3cd",
+    "targetBranch": "main",
+    "outcome": "Private twin events can be published as a read-only state without private data.",
+    "nonGoals": [
+      "Publish any real twin.",
+      "Change the profile validator.",
+      "Add the module to the installed package."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 30,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "A pure function with an explicit list of published fields that refuses incomplete, mixed or conflicting input.",
+      "components": [
+        {
+          "name": "projection",
+          "paths": [
+            "src/twin_projection.py",
+            "tests/test_twin_projection.py",
+            "spec/TWIN_STANDARD.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m unittest discover -s tests"
+        ],
+        "evidence": "83 tests pass."
+      }
+    ]
+  }
+}

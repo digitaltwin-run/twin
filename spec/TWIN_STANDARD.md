@@ -100,6 +100,21 @@ record and reports a new outcome through an authorized command. Connectors are
 thin adapters: they MUST NOT own domain rules, authority decisions or the
 event store.
 
+### 2.5.1 Public projection of private events
+
+`src/twin_projection.py` is the reference implementation. A public projection:
+
+- MUST publish only the fields, event types and aggregates named by its contract, under a public alias that differs from
+  the private aggregate id;
+- MUST be built from the complete event stream of exactly one tenant, and MUST refuse a stream with another tenant;
+- MUST give the same result when events or receipts are repeated, and MUST refuse a second effect of one command or
+  idempotency key;
+- MUST refuse an event without an accepted receipt;
+- MUST NOT send commands, call connectors or execute a URI found in a payload.
+
+A private snapshot is a cache (2.2) and MUST NOT be the source of a public projection. The contract names the values that
+may be published; whether a named value is itself confidential stays the decision of its owner.
+
 ### 2.6 URI capabilities and resolution
 
 Every operation is also an addressable capability with one canonical URI:
