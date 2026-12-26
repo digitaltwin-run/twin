@@ -10,7 +10,7 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]
-twin-standard = "0.20.35"
+twin-standard = "twin_standard:main"
 
 [tool.setuptools]
 py-modules = ["twin_standard"]

@@ -1,0 +1,79 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-021",
+  "summary": "Restore twin-standard console entry point in pyproject.toml",
+  "workstream": "governance",
+  "classification": {
+    "kind": "BUG",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-021/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "pyproject.toml"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "522697f0df252b469c2027ea0b1c9f67114d37af",
+    "targetBranch": "main",
+    "outcome": "Restore [project.scripts] twin-standard = \"twin_standard:main\" in pyproject.toml, eliminating the broken \"0.20.35\" target introduced in 858744e5 (PYTHON-DIST-002).",
+    "nonGoals": [
+      "Do not alter src/twin_standard.py, governance versions, or unrelated project files."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 5,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Single-line fix restoring twin-standard console script entry point to twin_standard:main in pyproject.toml.",
+      "components": [
+        {
+          "name": "packaging",
+          "paths": [
+            "pyproject.toml"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -c \"import sys; sys.path.insert(0, 'src'); import twin_standard; assert callable(twin_standard.main)\"",
+          "wellman check"
+        ],
+        "evidence": "twin_standard.main is callable and wellman check reports 0 errors (PYTHON-DIST-002 invalid target cleared)."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "./project/governance-check.sh --base origin/main --no-cache"
+        ],
+        "evidence": "Governance gate exits 0."
+      }
+    ]
+  }
+}
