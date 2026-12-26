@@ -6,6 +6,8 @@ import argparse
 from collections import Counter
 from dataclasses import asdict, dataclass
 import hashlib
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as package_version
 import json
 import os
 from pathlib import Path
@@ -1982,8 +1984,17 @@ def _render_validation(diagnostics: list[Diagnostic], output_format: str) -> str
     return "\n".join(f"{item.code} {item.path}: {item.message}" for item in diagnostics)
 
 
+def _version_string() -> str:
+    try:
+        installed = package_version("subactor-twin-standard")
+    except PackageNotFoundError:
+        installed = "not-installed"
+    return f"twin-standard {STANDARD_VERSION} (installed: {installed})"
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="twin-standard")
+    parser.add_argument("--version", action="version", version=_version_string())
     subparsers = parser.add_subparsers(dest="command", required=True)
     validate = subparsers.add_parser("validate", help="validate a Twin profile")
     validate.add_argument("profile")
