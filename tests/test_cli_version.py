@@ -2,14 +2,22 @@
 
 from __future__ import annotations
 
-import pytest
+from contextlib import redirect_stdout
+import io
+import unittest
 
 from twin_standard import STANDARD_VERSION, main
 
 
-def test_cli_reports_version(capsys: pytest.CaptureFixture[str]) -> None:
-    with pytest.raises(SystemExit) as exc:
-        main(["--version"])
-    assert exc.value.code == 0
-    out = capsys.readouterr().out.strip()
-    assert out.startswith(f"twin-standard {STANDARD_VERSION} (installed: ")
+class CliVersionTests(unittest.TestCase):
+    def test_cli_reports_version(self) -> None:
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            with self.assertRaises(SystemExit) as exc:
+                main(["--version"])
+        self.assertEqual(exc.exception.code, 0)
+        self.assertTrue(buf.getvalue().strip().startswith(f"twin-standard {STANDARD_VERSION} (installed: "))
+
+
+if __name__ == "__main__":
+    unittest.main()
